@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Тестирование кабинета брокера .Sense — инструкция для сотрудников</title>
+<style>
+:root{--bg:#fafaf8;--ink:#1c1f22;--text:#2c3034;--muted:#6b7177;--line:#e2e3de;--soft:#f0f0ec;--mark:#efe04a;--ok:#2f6b4f;--bad:#9a3b2e;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:var(--ink);text-decoration:underline;text-decoration-color:#b9bcb6;text-underline-offset:3px}
+a:hover{text-decoration-color:var(--ink)}
+
+.layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:64px;max-width:1260px;margin:0 auto;padding:0 36px}
+.toc{position:sticky;top:0;align-self:start;max-height:100vh;overflow-y:auto;padding:56px 0 40px;font-size:14.5px;line-height:1.4}
+.toc .brand{display:block;margin:0 0 30px;padding:0;border:0}
+.toc .brand img{display:block;height:22px;width:auto}
+.toc p{margin:0 0 10px;font-weight:600;color:var(--ink)}
+.toc p+ul{margin-bottom:26px}
+.toc ul{list-style:none;margin:0;padding:0;border-left:1px solid var(--line)}
+.toc li{margin:0}
+.toc a{display:block;padding:5px 0 5px 14px;margin-left:-1px;border-left:2px solid transparent;color:var(--muted);text-decoration:none}
+.toc a:hover{color:var(--ink)}
+.toc a.on{color:var(--ink);border-left-color:var(--ink)}
+
+main{min-width:0;padding:64px 0 120px}
+main>*,section>*{max-width:720px}
+main>section{max-width:none}
+
+.kicker{margin:0 0 14px;font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+h1{margin:0 0 20px;font-size:44px;line-height:1.12;letter-spacing:-.02em;font-weight:650;color:var(--ink)}
+.lead{margin:0 0 32px;font-size:21px;line-height:1.5;color:var(--text)}
+
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--line)}
+.facts div{padding:16px 20px;background:#fff}
+.facts dt{margin:0 0 4px;font-size:13px;letter-spacing:.03em;text-transform:uppercase;color:var(--muted)}
+.facts dd{margin:0;font-weight:600;color:var(--ink);overflow-wrap:anywhere}
+
+.part{margin-top:88px;padding-top:40px;border-top:1px solid var(--line)}
+.part-n{display:inline-block;margin:0 0 12px;padding:2px 10px;background:var(--mark);border-radius:6px;font-size:13.5px;font-weight:600;letter-spacing:.03em;color:var(--ink)}
+h2{margin:0 0 16px;font-size:34px;line-height:1.18;letter-spacing:-.015em;font-weight:650;color:var(--ink)}
+h3{margin:56px 0 14px;font-size:23px;line-height:1.3;letter-spacing:-.005em;font-weight:650;color:var(--ink)}
+h3 .n{display:inline-block;min-width:1.6em;color:var(--muted);font-weight:500}
+h4{margin:28px 0 8px;font-size:17px;line-height:1.5;font-weight:650;color:var(--ink)}
+p{margin:0 0 16px}
+ul,ol{margin:0 0 16px;padding-left:24px}
+li{margin:0 0 8px}
+li::marker{color:var(--muted)}
+strong,b{font-weight:650;color:var(--ink)}
+
+.steps{list-style:none;padding:0;counter-reset:s}
+.steps>li{position:relative;padding-left:40px;margin-bottom:12px;counter-increment:s}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:.18em;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font-size:13.5px;font-weight:600;line-height:26px;text-align:center}
+
+.result{margin:20px 0 0;padding:16px 20px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--mark);border-radius:10px;font-size:16px;line-height:1.6}
+.result b:first-child{display:block;margin-bottom:4px;font-size:13px;letter-spacing:.03em;text-transform:uppercase;color:var(--muted);font-weight:600}
+
+.note{margin:24px 0;padding:18px 22px;background:var(--soft);border-radius:14px;font-size:16px;line-height:1.6}
+.note p{margin:0}.note p+p{margin-top:8px}
+
+.sections{list-style:none;padding:0;margin:0}
+.sections li{margin:0;padding:12px 0;border-top:1px solid var(--line)}
+.sections li:first-child{border-top:0;padding-top:0}
+.sections b{display:block}
+
+.split{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:48px;align-items:start;max-width:780px}
+.split figure{margin:0}
+
+figure{margin:28px 0 32px}
+figure.wide{max-width:860px}
+.figs{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start;max-width:860px}
+.figs figure{flex:0 1 auto;min-width:0;max-width:100%}
+figure .shot{display:block;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+figure a.shot{cursor:zoom-in}
+figure img{display:block;width:100%;height:auto}
+figcaption{margin-top:10px;font-size:14.5px;line-height:1.45;color:var(--muted)}
+
+.agents{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:24px 0}
+.agents div{padding:20px 22px;background:#fff;border:1px solid var(--line);border-radius:14px}
+.agents h4{margin:0 0 6px;font-size:19px}
+.agents p{margin:0;font-size:16px;line-height:1.55}
+
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:20px 0 28px}
+.pair div{padding:16px 20px;background:#fff;border:1px solid var(--line);border-radius:14px;font-size:16px;line-height:1.6}
+.pair span{display:block;margin-bottom:6px;font-size:13px;font-weight:600;letter-spacing:.03em;text-transform:uppercase}
+.pair .bad span{color:var(--bad)}
+.pair .good span{color:var(--ok)}
+
+.ask{margin:0 0 16px;padding:0;list-style:none}
+.ask li{margin:0 0 8px;padding:10px 16px;background:#eceeeb;border-radius:16px 16px 16px 5px;font-size:16px;line-height:1.5;width:fit-content;max-width:100%}
+
+.bot{display:inline-block;margin:4px 0 20px;padding:12px 22px;background:var(--ink);color:#fff;border-radius:10px;font-weight:600;text-decoration:none}
+.bot:hover{background:#000}
+
+
+.map{width:100%;max-width:720px;border-collapse:collapse;margin:8px 0 24px;font-size:15.5px;line-height:1.5;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.map th{text-align:left;padding:10px 16px;background:var(--soft);font-size:13px;letter-spacing:.03em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.map td{padding:10px 16px;border-top:1px solid var(--line);vertical-align:top}
+.map td:first-child{width:52%;color:var(--ink)}
+footer{margin-top:96px;padding-top:24px;border-top:1px solid var(--line);font-size:14.5px;color:var(--muted)}
+
+@media(max-width:1040px){
+  .layout{display:block;padding:0 24px}
+  .toc{position:static;max-height:none;padding:32px 0 0;columns:2;column-gap:32px}
+  .toc .brand{column-span:all}
+  .toc p,.toc ul{break-inside:avoid}
+  main{padding-top:40px}
+}
+@media(max-width:700px){
+  .split{grid-template-columns:1fr;gap:20px}
+  .split figure{max-width:200px}
+  .agents,.pair,.facts{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  body{font-size:16px}
+  .layout{padding:0 16px}
+  .toc{columns:1}
+  h1{font-size:32px}.lead{font-size:18px}h2{font-size:27px}h3{font-size:20px;margin-top:44px}
+  .part{margin-top:64px}
+}
+@media print{
+  .toc{display:none}.layout{display:block;padding:0}main{padding:0}
+  body{background:#fff;font-size:11.5pt}
+  h3,h4{break-after:avoid}figure,.result,.pair,.agents,.note{break-inside:avoid}
+  .part{margin-top:40px}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+
+<nav class="toc" aria-label="Содержание">
+  <a class="brand" href="#top"><img src="img/wordmark.svg" alt=".Sense" width="93" height="23"></a>
+  <p>Начало</p>
+  <ul>
+    <li><a href="#start">Перед началом</a></li>
+    <li><a href="#link">Кабинет и amoCRM</a></li>
+  </ul>
+  <p>amoCRM</p>
+  <ul>
+    <li><a href="#c1">1. Проверка клиента</a></li>
+    <li><a href="#c2">2. Повторная проверка</a></li>
+    <li><a href="#c3">3. Запрос и назначение встречи</a></li>
+    <li><a href="#c4">4. Встреча проведена</a></li>
+    <li><a href="#c5">5. Бронь</a></li>
+    <li><a href="#c6">6. Договор и сделка</a></li>
+    <li><a href="#c7">7. Отмена встречи</a></li>
+    <li><a href="#c8">8. Отказ</a></li>
+    <li><a href="#c9">9. Срок закрепления вручную</a></li>
+    <li><a href="#c10">10. Передача и ответственный</a></li>
+    <li><a href="#c11">11. Сделка без кабинета</a></li>
+    <li><a href="#c12">12. Два брокера, один клиент</a></li>
+    <li><a href="#c13">13. Omni Tower и ИНН</a></li>
+    <li><a href="#c14">14. Уведомления брокеру</a></li>
+  </ul>
+  <p>Админка</p>
+  <ul>
+    <li><a href="#a-people">Пользователи и компании</a></li>
+    <li><a href="#a-clients">Клиенты</a></li>
+    <li><a href="#a-managers">Менеджеры</a></li>
+    <li><a href="#a-catalog">Проекты и лоты</a></li>
+    <li><a href="#a-kb">База знаний</a></li>
+    <li><a href="#a-texts">Уведомления, переводы, PDF</a></li>
+    <li><a href="#a-config">Конфигурация</a></li>
+    <li><a href="#a-support">Обращения брокеров</a></li>
+    <li><a href="#a-ai">Диалоги и отзывы</a></li>
+    <li><a href="#a-stats">Аналитика и аудит-лог</a></li>
+  </ul>
+  <p>Замечания</p>
+  <ul>
+    <li><a href="#feedback">Как передать замечание</a></li>
+  </ul>
+</nav>
+
+<main id="top">
+  <p class="kicker">Кабинет брокера .Sense · тестирование</p>
+  <h1>Инструкция для сотрудников .Sense</h1>
+  <p class="lead">Что проверить в amoCRM и в админке кабинета брокера: как провести сделку по этапам, что при этом должен увидеть брокер и как работает каждый раздел администрирования.</p>
+
+  <dl class="facts">
+    <div><dt>Кабинет и админка</dt><dd><a href="https://eval.sense.axioma2.com/app/v1">eval.sense.axioma2.com/app/v1</a></dd></div>
+    <div><dt>amoCRM</dt><dd>воронки «Тест — Phantom» и «Тест — Omni Tower»</dd></div>
+    <div><dt>Замечания</dt><dd>боту <a href="https://t.me/sense_test1_bot?start=sense-sh80dot0">@sense_test1_bot</a> в Telegram</dd></div>
+    <div><dt>Клиенты в тесте</dt><dd>только вымышленные</dd></div>
+  </dl>
+
+  <!-- ───────────── Начало ───────────── -->
+  <section class="part" id="start">
+    <span class="part-n">Начало</span>
+    <h2>Перед началом</h2>
+    <ol class="steps">
+      <li>Войдите в кабинет по своему номеру телефона так же, как брокер: <a href="https://sense-beta-guide.vercel.app/#login">как войти</a>. Код из СМС на тестовом стенде подставляется сам.</li>
+      <li>Попросите администратора кабинета выдать вам роль «Администратор» или «Оператор» в разделе «Пользователи». После этого в меню слева появится блок «Администрирование».</li>
+      <li>Откройте amoCRM в соседней вкладке и перейдите в воронку «Тест — Phantom».</li>
+    </ol>
+    <div class="note">
+      <p><b>Только тестовые воронки.</b> Кабинет на тестовом стенде создаёт сделки в воронках «Тест — Phantom» и «Тест — Omni Tower». Сделки в рабочих воронках Phantom и Omni Tower в тесте не участвуют, их не двигайте.</p>
+      <p><b>Клиенты вымышленные.</b> Проверяйте клиентов с придуманными именами и номерами вида +7 900 000 00 00. Новый номер для каждого нового сценария.</p>
+    </div>
+    <p>Для сценариев amoCRM нужен брокер, который проверяет клиента и запрашивает встречу. Ваша учётная запись тоже брокерская: проверяйте клиентов из своего кабинета в одной вкладке и ведите сделку в amoCRM в другой. Можно работать в паре с брокером — участником теста: брокер проверяет клиента, вы ведёте сделку, и вы вместе сверяете, что он видит. Как всё устроено со стороны брокера, описано в <a href="https://sense-beta-guide.vercel.app">инструкции для брокеров</a>.</p>
+
+    <h2 id="link" style="margin-top:72px">Как связаны кабинет и amoCRM</h2>
+    <ul>
+      <li>Брокер проверяет клиента в кабинете — в воронке проекта появляется сделка на этапе «Проверка из кабинета». Ответственный — пользователь «Кабинет Брокера».</li>
+      <li>Данные брокера лежат в сделке на вкладке «Кабинет брокера» (в списке вкладок под «…»): ФИО и телефон брокера, тип брокера, ID заявки из кабинета, ИНН покупателя для Omni Tower и дата окончания закрепления.</li>
+      <li>Статус клиента в кабинете меняется по этапу сделки. Срок закрепления кабинет берёт из поля «Дата окончания закрепления» и сам его пересчитывает при смене этапа.</li>
+      <li>Изменения в сделке доходят до кабинета за 10–30 секунд. Брокеру нужно обновить страницу.</li>
+    </ul>
+
+    <h3>Этап в amoCRM и статус у брокера</h3>
+    <table class="map">
+      <thead><tr><th>Этап сделки</th><th>Статус в кабинете</th></tr></thead>
+      <tbody>
+        <tr><td>Новый лид, Проверка из кабинета, КЦ: Квалификация, КЦ: Целевой</td><td>Клиент уникален</td></tr>
+        <tr><td>КЦ: Долгосрочная квалификация, Отложенный спрос</td><td>до первой проведённой встречи — Клиент уникален, после — Встреча проведена</td></tr>
+        <tr><td>Встреча назначена</td><td>Встреча назначена</td></tr>
+        <tr><td>Встреча проведена, ОП: Долгосрочная квалификация, В переговорах, Бронь, Бронь снята</td><td>Встреча проведена</td></tr>
+        <tr><td>Договор оформлен</td><td>Оформление документов</td></tr>
+        <tr><td>Договор подписан и все этапы после него</td><td>Сделка состоялась</td></tr>
+        <tr><td>Отказ</td><td>Архив с причиной отказа</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Сроки закрепления</h3>
+    <table class="map">
+      <thead><tr><th>Что произошло</th><th>Срок у брокера</th></tr></thead>
+      <tbody>
+        <tr><td>Проверка клиента</td><td>14 дней от проверки, дата окончания включительно</td></tr>
+        <tr><td>Встреча назначена</td><td>до даты встречи + 7 дней, но не меньше 14 дней от проверки</td></tr>
+        <tr><td>Встреча проведена</td><td>90 дней от даты первой проведённой встречи</td></tr>
+        <tr><td>Бронь и этапы до «Договор оформлен»</td><td>без срока, пока сделка не ушла в отказ</td></tr>
+        <tr><td>Бронь снята</td><td>30 дней от снятия, но не меньше остатка 90 дней</td></tr>
+        <tr><td>Договор подписан и дальше</td><td>бессрочно</td></tr>
+        <tr><td>Первая отмена встречи</td><td>14 дней от отмены на новую встречу</td></tr>
+        <tr><td>Вторая отмена, отказ, срок истёк</td><td>Архив</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ───────────── amoCRM ───────────── -->
+  <section class="part" id="crm">
+    <span class="part-n">amoCRM</span>
+    <h2>Сценарии в amoCRM</h2>
+    <p>Четырнадцать сценариев: от проверки клиента до сделки. В каждом — что сделать в кабинете и в amoCRM и что должно получиться у брокера. Если получилось иначе, напишите боту.</p>
+
+    <h3 id="c1"><span class="n">1.</span>Проверка клиента</h3>
+    <ol class="steps">
+      <li>В кабинете откройте «Клиенты», нажмите «Проверить клиента», выберите Phantom, введите вымышленные имя и телефон, отметьте согласие клиента и нажмите «Проверить клиента».</li>
+      <li>В amoCRM найдите сделку в воронке «Тест — Phantom» на этапе «Проверка из кабинета».</li>
+      <li>Откройте вкладку «Кабинет брокера» и карточку контакта.</li>
+    </ol>
+    <figure style="max-width:560px">
+      <span class="shot"><img src="img/amo-deal-check.png" alt="Сделка в amoCRM на этапе «Проверка из кабинета»: вкладка «Кабинет брокера» с полями брокера, ID заявки и датой окончания закрепления, ниже контакт клиента с телефоном" width="755" height="640"></span>
+      <figcaption>Сделка после проверки: этап «Проверка из кабинета», вкладка «Кабинет брокера». Данные брокера на снимке скрыты.</figcaption>
+    </figure>
+    <p class="result"><b>Что должно получиться</b>У брокера «Клиент уникален», срок — 14 дней от проверки. В amoCRM одна новая сделка: название — имя клиента, контакт — клиент с телефоном, компания — агентство брокера, найденное по ИНН (у частного брокера компании нет). Брокер — в полях вкладки «Кабинет брокера», а не контактом сделки. В ленте примечание «Заявка из кабинета брокера, ID …». Задачи у менеджера нет.</p>
+
+    <h3 id="c2"><span class="n">2.</span>Повторная проверка</h3>
+    <ol class="steps">
+      <li>Проверьте того же клиента ещё раз с тем же телефоном и тем же проектом.</li>
+      <li>Проверьте телефон клиента, у которого в тестовой воронке есть сделка на «Брони» или дальше, или успешная.</li>
+    </ol>
+    <figure style="max-width:400px">
+      <span class="shot"><img src="img/broker-repeat.png" alt="Окно «Проверка клиента» с сообщением «Вы уже отправляли заявку на клиента с этим телефоном. Статус заявки — в разделе «Клиенты»»" width="638" height="619"></span>
+      <figcaption>Повторная проверка того же клиента.</figcaption>
+    </figure>
+    <p class="result"><b>Что должно получиться</b>Повторная проверка своего клиента: сообщение «Вы уже отправляли заявку…», новой сделки нет. Клиент с бронью, успешной сделкой или открытой прямой сделкой моложе 60 дней: «Клиент уже зарегистрирован в SENSE», сделка не создаётся.</p>
+
+    <h3 id="c3"><span class="n">3.</span>Запрос и назначение встречи</h3>
+    <ol class="steps">
+      <li>В карточке клиента в кабинете нажмите «Записаться на встречу», выберите день, время и формат и отправьте запрос.</li>
+      <li>В amoCRM откройте сделку: в ленте примечание с запросом и задача «Связаться» с текстом «Брокер просит встречу… Подтвердите встречу брокеру или согласуйте другое время».</li>
+      <li>На вкладке «Основное» заполните «Дата и время встречи» и переведите сделку на этап «Встреча назначена».</li>
+      <li>Поменяйте «Дату и время встречи» на другой день — это перенос.</li>
+    </ol>
+    <figure class="wide">
+      <a class="shot" href="img/amo-meeting-task.png" target="_blank"><img src="img/amo-meeting-task.png" alt="Лента сделки: примечания «Заявка из кабинета брокера» и «Брокер просит встречу: 11.12.2026, время: 12:00, офлайн», задача «Связаться — Брокер просит встречу… Подтвердите встречу брокеру или согласуйте другое время»" width="1383" height="232"></a>
+      <figcaption>Запрос встречи в сделке: примечание и задача менеджеру.</figcaption>
+    </figure>
+    <figure class="wide">
+      <a class="shot" href="img/broker-meeting.png" target="_blank"><img src="img/broker-meeting.png" alt="Карточка клиента у брокера: этап «Встреча назначена», закрепление до 23 декабря, встреча в пятницу 11 декабря в 12:00, офлайн, подтверждена" width="1399" height="510"></a>
+      <figcaption>Карточка клиента у брокера после назначения встречи.</figcaption>
+    </figure>
+    <p class="result"><b>Что должно получиться</b>После запроса у брокера «Ожидает подтверждения», в сделке одна задача на встречу. После перевода в «Встреча назначена»: статус «Встреча назначена», встреча «Подтверждена» с датой и временем из сделки, срок — дата встречи + 7 дней, но не меньше 14 дней от проверки. После переноса — новая дата встречи, срок от новой даты, уведомление «встреча перенесена».</p>
+
+    <h3 id="c4"><span class="n">4.</span>Встреча проведена</h3>
+    <ol class="steps">
+      <li>Переведите сделку на этап «Встреча проведена».</li>
+    </ol>
+    <p class="result"><b>Что должно получиться</b>У брокера «Встреча проведена», срок — 90 дней от даты встречи. Повторные встречи и откат этапа назад срок не меняют, статус не опускается ниже «Встреча проведена».</p>
+
+    <h3 id="c5"><span class="n">5.</span>Бронь и снятие брони</h3>
+    <ol class="steps">
+      <li>Переведите сделку на этап «Бронь».</li>
+      <li>Переведите её на «Бронь снята».</li>
+    </ol>
+    <p class="result"><b>Что должно получиться</b>На брони статус «Встреча проведена», закрепление «без срока». После снятия брони срок снова есть: 30 дней от снятия, но не меньше остатка 90 дней после встречи.</p>
+
+    <h3 id="c6"><span class="n">6.</span>Договор и сделка</h3>
+    <ol class="steps">
+      <li>Переведите сделку на этап «Договор оформлен».</li>
+      <li>Переведите её на «Договор подписан».</li>
+    </ol>
+    <figure class="wide">
+      <a class="shot" href="img/broker-done.png" target="_blank"><img src="img/broker-done.png" alt="Карточка клиента у брокера: все пять этапов пройдены, «Сделка состоялась», закрепление без срока, блок «Комиссия»" width="1399" height="627"></a>
+      <figcaption>Карточка клиента после подписания договора.</figcaption>
+    </figure>
+    <p class="result"><b>Что должно получиться</b>«Договор оформлен» — у брокера «Оформление документов». «Договор подписан» и все этапы после него — «Сделка состоялась», закрепление бессрочное. На карточке появляется блок «Комиссия».</p>
+
+    <h3 id="c7"><span class="n">7.</span>Отмена встречи</h3>
+    <ol class="steps">
+      <li>Новому клиенту назначьте встречу, как в сценарии 3.</li>
+      <li>Переведите сделку из «Встреча назначена» назад, на этап до неё, например «КЦ: Долгосрочная квалификация».</li>
+      <li>Снова назначьте встречу и снова отмените.</li>
+    </ol>
+    <p class="result"><b>Что должно получиться</b>Первая отмена: у брокера «Клиент уникален», 14 дней от отмены, кнопка запроса встречи снова есть, уведомление «встреча отменена». Вторая отмена: Архив с пояснением «Встречу отменили второй раз».</p>
+
+    <h3 id="c8"><span class="n">8.</span>Отказ с причиной</h3>
+    <ol class="steps">
+      <li>Закройте сделку нового клиента как неуспешную и выберите причину отказа, например «Передумал покупать».</li>
+    </ol>
+    <p class="result"><b>Что должно получиться</b>У брокера Архив, на карточке — выбранная причина. Три причины кабинет ставит сам и вручную их не выбирают: «Срок закрепления истек», «Клиент закреплен за другим брокером», «Клиент обратился напрямую».</p>
+
+    <h3 id="c9"><span class="n">9.</span>Срок закрепления вручную</h3>
+    <p>Сроки в 14, 30 и 90 дней за время теста не дождаться. Их проверяют ручной правкой дат в сделке.</p>
+    <ol class="steps">
+      <li><b>Продлить.</b> На вкладке «Кабинет брокера» поставьте в «Дату окончания закрепления» дату позже текущей.</li>
+      <li><b>Снять.</b> Поставьте вчерашнюю дату.</li>
+      <li><b>Итог встречи не отмечен.</b> Сделке на «Встреча назначена» поставьте «Дату и время встречи» двое суток назад и не меняйте этап.</li>
+    </ol>
+    <figure class="wide">
+      <a class="shot" href="img/broker-archive.png" target="_blank"><img src="img/broker-archive.png" alt="Карточка клиента у брокера в Архиве: «Закрепление снято менеджером», закрепление истекло, в истории «Срок продлён» и «Архив»" width="1399" height="560"></a>
+      <figcaption>Клиент после продления и снятия закрепления менеджером.</figcaption>
+    </figure>
+    <p class="result"><b>Что должно получиться</b>Продление: у брокера новая дата, в истории «Срок продлён». Снятие: Архив «Закрепление снято менеджером». Любая правка «Даты окончания закрепления» — действие менеджера: вчерашняя дата всегда даёт «Закрепление снято менеджером», а не «Срок закрепления истек». Итог встречи не отмечен: менеджеру задача «Отметьте итог встречи … переведите сделку на следующий этап или в „Отказ“»; через 7 дней после встречи без смены этапа у брокера Архив.</p>
+
+    <h3 id="c10"><span class="n">10.</span>Передача клиента и ответственный</h3>
+    <ol class="steps">
+      <li>На вкладке «Кабинет брокера» замените ФИО и телефон брокера на данные другого брокера, зарегистрированного в кабинете.</li>
+      <li>Смените ответственного по сделке с «Кабинет Брокера» на менеджера.</li>
+    </ol>
+    <p class="result"><b>Что должно получиться</b>У прежнего брокера клиент в Архиве, у нового — в его разделе «Клиенты» с тем же сроком. После смены ответственного на карточке клиента — менеджер. Если он заведён в админке в «Менеджерах» с его ID в amoCRM, у брокера блок «Связанный менеджер» с ФИО, телефоном и почтой из админки; если не заведён — имя и почта из amoCRM. Пока ответственный «Кабинет Брокера», там общий контакт отдела продаж.</p>
+
+    <h3 id="c11"><span class="n">11.</span>Брокерская сделка без кабинета</h3>
+    <ol class="steps">
+      <li>В воронке «Тест — Phantom» создайте сделку вручную, добавьте контакт клиента с вымышленным телефоном.</li>
+      <li>На вкладке «Кабинет брокера» укажите ФИО и телефон брокера, зарегистрированного в кабинете, и тип брокера.</li>
+    </ol>
+    <p class="result"><b>Что должно получиться</b>Клиент появляется у этого брокера в разделе «Клиенты». Срок — из «Даты окончания закрепления», а если она пуста, кабинет считает его сам от даты создания сделки и записывает в поле.</p>
+
+    <h3 id="c12"><span class="n">12.</span>Два брокера, один клиент</h3>
+    <ol class="steps">
+      <li>Два брокера проверяют одного и того же вымышленного клиента в Phantom.</li>
+      <li>По сделке первого брокера назначьте и проведите встречу.</li>
+    </ol>
+    <p class="result"><b>Что должно получиться</b>До встречи у каждого брокера своя сделка, оба видят «Клиент уникален» и не видят друг друга. После проведённой встречи сделка второго брокера закрывается с причиной «Клиент закреплен за другим брокером», у него Архив.</p>
+
+    <h3 id="c13"><span class="n">13.</span>Omni Tower и ИНН покупателя</h3>
+    <ol class="steps">
+      <li>Проверьте вымышленного клиента в Omni Tower с ИНН покупателя — 10 или 12 цифр.</li>
+      <li>Назначьте и проведите встречу по сделке первого клиента.</li>
+      <li>Проверьте другого клиента с другим телефоном и тем же ИНН.</li>
+    </ol>
+    <p class="result"><b>Что должно получиться</b>Без ИНН проверка в Omni Tower недоступна. Сделка создаётся в «Тест — Omni Tower», ИНН — в поле «ИНН покупателя». Пока по первой сделке нет проведённой встречи, ИНН проверку не блокирует. После проведённой встречи второй клиент с тем же ИНН получает «Клиент уже зарегистрирован в SENSE», сделки нет.</p>
+
+    <h3 id="c14"><span class="n">14.</span>Уведомления брокеру</h3>
+    <p>Во всех сценариях выше смотрите колокольчик в кабинете брокера, а если в профиле брокера включены каналы — почту, Telegram и МАКС.</p>
+    <p class="result"><b>Что должно получиться</b>На каждое событие одно уведомление в каждом включённом канале: клиент закреплён, клиент не уникален, встреча назначена, перенесена, отменена, проведена, бронь снята, сделка состоялась, клиент в архиве. Ручное продление срока проходит без уведомления.</p>
+  </section>
+
+  <!-- ───────────── Админка ───────────── -->
+  <section class="part" id="admin">
+    <span class="part-n">Админка</span>
+    <h2>Разделы администрирования</h2>
+    <p>Админка — блок «Администрирование» в меню кабинета. Её видят учётные записи с ролью «Администратор»; «Обращения брокеров» — с ролью «Оператор». Проверяйте каждый раздел на тестовых данных.</p>
+
+    <h3 id="a-people">Пользователи и компании</h3>
+    <ol class="steps">
+      <li>В «Пользователях» найдите тестового брокера по ФИО, телефону или почте и откройте его.</li>
+      <li>Переключите статус на Blocked и сохраните. Попробуйте войти в кабинет этим брокером. Верните статус Active.</li>
+      <li>Добавьте роль «Оператор», сохраните, затем снимите её.</li>
+      <li>Включите «Отключить приоритеты дня» и сохраните.</li>
+      <li>В «Компаниях» найдите агентство тестового брокера по ИНН.</li>
+    </ol>
+    <p class="result"><b>Что должно получиться</b>Заблокированный брокер не входит в кабинет и видит сообщение о блокировке, после разблокировки входит. С ролью «Оператор» в меню появляются «Обращения брокеров». С отключёнными приоритетами дня брокер не получает утреннюю сводку. Агентство брокера есть в «Компаниях» с его ИНН.</p>
+
+    <h3 id="a-clients">Клиенты</h3>
+    <ol class="steps">
+      <li>Откройте «Клиенты» в блоке «Администрирование». Отфильтруйте по этапу и найдите клиента по телефону.</li>
+      <li>Нажмите значок справа в строке — «История закреплений».</li>
+      <li>Нажмите значок у брокера — карточка закрепления: проект, статус, срок, ID сделки.</li>
+      <li>Нажмите значок у ФИО и исправьте имя тестового клиента.</li>
+    </ol>
+    <figure class="wide">
+      <a class="shot" href="img/admin-clients.png" target="_blank"><img src="img/admin-clients.png" alt="Админка, раздел «Клиенты»: ФИО, телефон, этап, брокер и история; тестовые клиенты в Архиве и «Сделка состоялась»" width="1399" height="472"></a>
+      <figcaption>Все клиенты всех брокеров. Имена брокеров на снимке скрыты.</figcaption>
+    </figure>
+    <p class="result"><b>Что должно получиться</b>Здесь клиенты всех брокеров, этап совпадает со статусом в кабинете брокера, ID сделки — с номером сделки в amoCRM. В истории закреплений видно, за каким брокером и в какие даты был клиент. Исправленное имя видно у брокера.</p>
+
+    <h3 id="a-managers">Менеджеры</h3>
+    <ol class="steps">
+      <li>Нажмите «Добавить менеджера»: ФИО, телефон, почта, ID в amoCRM, проект.</li>
+      <li>Откройте у брокера карточку клиента этого проекта.</li>
+    </ol>
+    <figure class="wide">
+      <a class="shot" href="img/admin-managers.png" target="_blank"><img src="img/admin-managers.png" alt="Админка, раздел «Менеджеры»: строка «Отдел продаж SENSE» с телефоном и почтой, кнопка «Добавить менеджера»" width="1399" height="285"></a>
+      <figcaption>Менеджер без проекта и корпуса — контакт по умолчанию.</figcaption>
+    </figure>
+    <p class="result"><b>Что должно получиться</b>Менеджер без проекта и корпуса показывается брокеру по умолчанию — сейчас это «Отдел продаж SENSE». Менеджер с ID в amoCRM показывается в блоке «Связанный менеджер» на карточках клиентов, где он ответственный по сделке. Менеджер с проектом показывается на карточках клиентов этого проекта.</p>
+
+    <h3 id="a-catalog">Проекты, лоты и типы недвижимости</h3>
+    <ol class="steps">
+      <li>В «Проектах» сверьте названия, адреса и сайты проектов. У Logos стоит «Показывать: Нет».</li>
+      <li>В «Обогащении» откройте «Очередь ошибок».</li>
+      <li>В «Типах недвижимости» сверьте названия типов.</li>
+    </ol>
+    <p class="result"><b>Что должно получиться</b>В каталоге брокера только проекты с «Показывать: Да». Очередь ошибок пустая или в ней понятно, какой лот и что не так. Названия типов — те, что брокер видит в фильтрах и на карточках лотов.</p>
+
+    <h3 id="a-kb">База знаний</h3>
+    <ol class="steps">
+      <li>Нажмите «Создать папку», затем «Создать документ» и положите документ в папку.</li>
+      <li>Перетащите документ за ручку выше в списке.</li>
+      <li>Откройте «Базу знаний» у брокера и спросите ИИ-помощника о содержании документа.</li>
+      <li>Удалите тестовые документ и папку.</li>
+    </ol>
+    <figure class="wide">
+      <a class="shot" href="img/admin-kb.png" target="_blank"><img src="img/admin-kb.png" alt="Админка, раздел «База знаний»: кнопки «Создать папку» и «Создать документ», папки и документы PHANTOM с ручками для перетаскивания" width="1399" height="725"></a>
+      <figcaption>База знаний: папки, документы и порядок перетаскиванием.</figcaption>
+    </figure>
+    <p class="result"><b>Что должно получиться</b>Брокер видит папку и документ в том же порядке. Помощник отвечает по содержанию нового документа и ссылается на него. После удаления документа у брокера нет.</p>
+
+    <h3 id="a-texts">Уведомления, переводы и шаблоны PDF</h3>
+    <ol class="steps">
+      <li>В «Уведомлениях» откройте шаблон, например client-meeting-scheduled — «встреча назначена»: включён ли, обязательный ли, каналы. Текст шаблона здесь не правится.</li>
+      <li>Выключите у шаблона канал Email, сохраните и проведите тестовую сделку по этому событию. Верните канал.</li>
+      <li>В «Переводах» найдите строку интерфейса, поменяйте и сохраните.</li>
+      <li>В «Шаблонах PDF» проверьте, какой шаблон стоит по умолчанию для лота, подборки и сравнения.</li>
+    </ol>
+    <p class="result"><b>Что должно получиться</b>С выключенным каналом брокер получает уведомление в колокольчик, а письма нет. Новая строка перевода видна в кабинете на своём месте. PDF лота, подборки и сравнения у брокера собираются по шаблонам по умолчанию. Верните изменённые тексты.</p>
+
+    <h3 id="a-config">Конфигурация</h3>
+    <ol class="steps">
+      <li>Заполните контакты поддержки: почту, телефон, Telegram и МАКС, подпись рабочих часов.</li>
+      <li>Укажите ссылку на регламент для брокеров — страницу «Базы знаний».</li>
+      <li>Сверьте параметры: срок уникальности при проверке, сколько лотов можно положить в подборку, время сводки «Приоритеты дня», через сколько часов можно закрыть отвеченное обращение.</li>
+    </ol>
+    <p class="result"><b>Что должно получиться</b>На странице «Поддержка» у брокера ваши контакты вместо образцов. Строка со ссылкой на регламент появляется в письмах брокеру. Значения параметров совпадают с тем, как кабинет работает в сценариях выше.</p>
+
+    <h3 id="a-support">Обращения брокеров</h3>
+    <ol class="steps">
+      <li>Брокером отправьте вопрос в разделе «Поддержка».</li>
+      <li>Откройте «Обращения брокеров», найдите обращение во вкладке «Новые» и нажмите «Взять в работу».</li>
+      <li>Напишите ответ и нажмите «Ответить».</li>
+      <li>Через 72 часа после ответа закройте обращение: раньше кнопки нет, срок задан в «Конфигурации».</li>
+    </ol>
+    <p class="result"><b>Что должно получиться</b>Обращение переходит из «Новых» в «В работе», после ответа — в «Отвечено», статус меняется и в списке, и в самом обращении. Брокер видит ответ в «Моих обращениях» и получает уведомление. Закрытое обращение — во вкладке «Закрытые».</p>
+
+    <h3 id="a-ai">Диалоги и отзывы</h3>
+    <ol class="steps">
+      <li>Брокером задайте вопрос ИИ-помощнику и поставьте ответу «Не полезно» с комментарием.</li>
+      <li>В «Диалогах» найдите этот диалог: фильтр «Только с отзывом», агент, период.</li>
+      <li>Откройте «Отзывы пользователей» и выгрузите CSV.</li>
+    </ol>
+    <p class="result"><b>Что должно получиться</b>Диалог виден с вопросом, ответом, агентом и статусом. Отзыв — с оценкой и комментарием брокера. CSV открывается и содержит те же записи.</p>
+
+    <h3 id="a-stats">Аналитика и аудит-лог</h3>
+    <ol class="steps">
+      <li>В «Аналитике» выберите период, проект и брокера, переключите «Активность» и «Сценарии», вкладку «Искусственный интеллект».</li>
+      <li>Скачайте отчёт.</li>
+      <li>В «Аудит-логе» найдите свои действия за сегодня: смену статуса пользователя, правку базы знаний.</li>
+    </ol>
+    <figure class="wide">
+      <a class="shot" href="img/admin-analytics.png" target="_blank"><img src="img/admin-analytics.png" alt="Аналитика кабинета: период, сравнение с предыдущим, фильтры по проектам, агентствам и брокерам, карточки «Активные брокеры», «Новые брокеры», «Активные агентства», «Отправлено клиентов на уникальность»" width="1399" height="586"></a>
+      <figcaption>Аналитика кабинета.</figcaption>
+    </figure>
+    <p class="result"><b>Что должно получиться</b>Числа в аналитике совпадают с тем, что вы сделали: например, «Отправлено клиентов на уникальность» растёт на число новых клиентов. Отчёт скачивается за выбранный период. Каждое ваше действие есть в аудит-логе с датой, пользователем и результатом.</p>
+  </section>
+
+  <!-- ───────────── Замечания ───────────── -->
+  <section class="part" id="feedback">
+    <span class="part-n">Замечания</span>
+    <h2>Как передать замечание</h2>
+    <p>Замечания принимает тот же бот в Telegram, что и у брокеров. Ему можно писать, наговаривать голосовые и присылать скриншоты.</p>
+    <a class="bot" href="https://t.me/sense_test1_bot?start=sense-sh80dot0">Открыть @sense_test1_bot</a>
+    <ol class="steps">
+      <li>Откройте бота, нажмите «Начать» и напишите имя и отдел.</li>
+      <li>Пришлите замечание: голосовым, текстом, скриншотом — как удобно.</li>
+      <li>Бот ответит, что записал замечание. Если он понял неверно, нажмите «Поправить» под его ответом.</li>
+      <li>Следующее замечание присылайте после ответа бота.</li>
+    </ol>
+
+    <h3>Что сказать в замечании</h3>
+    <ol>
+      <li><b>Где.</b> Номер сделки в amoCRM, имя клиента или раздел админки.</li>
+      <li><b>Что вы сделали.</b> Какой этап поставили, какое поле поменяли, на что нажали.</li>
+      <li><b>Что увидели</b> у брокера или в админке.</li>
+      <li><b>Что ожидали</b> по этой инструкции.</li>
+    </ol>
+    <div class="pair">
+      <div class="bad"><span>Непонятно</span>Встреча не работает.</div>
+      <div class="good"><span>Понятно</span>Сделка 33091422, «Тест — Phantom». Поставил «Дату и время встречи» 11.12 12:00 и перевёл в «Встреча назначена». У брокера через минуту всё ещё «Ожидает подтверждения». Ожидал «Встреча назначена». Скриншоты сделки и карточки прикладываю.</div>
+    </div>
+  </section>
+
+  <footer>Кабинет брокера .Sense · тестирование · инструкция для сотрудников</footer>
+</main>
+</div>
+
+<script>
+const links=[...document.querySelectorAll('.toc ul a')];
+const map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+const io=new IntersectionObserver(es=>{
+  es.forEach(e=>{
+    if(e.isIntersecting){links.forEach(a=>a.classList.remove('on'));const a=map.get(e.target.id);if(a)a.classList.add('on');}
+  });
+},{rootMargin:'0px 0px -70% 0px'});
+map.forEach((a,id)=>{const el=document.getElementById(id);if(el)io.observe(el);});
+</script>
+</body>
+</html>
